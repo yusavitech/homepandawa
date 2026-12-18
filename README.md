@@ -48,3 +48,7 @@ Teks antarmuka ada di `src/i18n/locales`, teks produk (deskripsi, bahan) di `src
 ## Analitik
 
 Set variabel build `VITE_GA_ID` (ID Google Analytics 4) untuk mengaktifkan GA4. Setiap klik WhatsApp atau email (`data-cta`) dicatat sebagai event `generate_lead`. Tanpa variabel ini tidak ada script analitik yang dimuat. Cloudflare Web Analytics bisa diaktifkan langsung dari dasbor Cloudflare tanpa perubahan kode.
+
+## Ketentuan pemesanan (MOQ, lead time, harga)
+
+Nilainya diisi di `src/app/business.ts` (`ORDER_TERMS`). Selama masih `null`, halaman produk menampilkan teks netral yang mengarahkan pembeli ke WhatsApp.

@@ -34,11 +34,11 @@
     },
     "browser": {
       "title": "Your language choice",
-      "text": "When you choose a language, we save that choice in your browser. You can remove it by clearing site data."
+      "text": "When you choose a language, we save that choice in a small cookie named \"lang\" for one year. You can remove it by clearing site data."
     },
     "services": {
       "title": "Other services",
-      "text": "Our host receives your IP address and page requests to deliver the site. Your browser contacts Google Fonts to load the typeface. WhatsApp and Instagram handle your visits and messages under their own privacy policies. You can edit the suggested WhatsApp message before you send it."
+      "text": "Our host, Cloudflare, receives your IP address and page requests to deliver the site, and uses your approximate country only to suggest a language. If analytics are enabled, Google Analytics receives anonymous page views and clicks on our contact buttons. Fonts are served from our own site. WhatsApp and Instagram handle your visits and messages under their own privacy policies. You can edit the suggested WhatsApp message before you send it."
     },
     "contact": {
       "title": "Questions about your information",
