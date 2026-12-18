@@ -3,6 +3,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "homepandawa",
   "compatibility_date": "2026-12-01",
+  "previews": [],
   "assets": {
     "directory": "./dist",
     // Prerendered pages live at /<route>/index.html; anything else falls back to the SPA shell.
