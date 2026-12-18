@@ -1,5 +1,6 @@
 import { AssetPhoto } from '../components/WorkshopPhoto';
 import { whatsappLink } from '../whatsapp';
+import { useLang } from '../useLang';
 import { useTranslation } from 'react-i18next';
 import { MessageCircle, Mail } from 'lucide-react';
 import contactHeroImg from '../assets/contact-hero.jpeg';
@@ -7,6 +8,7 @@ import { Reveal, SectionHeader, SplitTitle } from '../components/catalogue';
 import { InstagramLink } from '../components/InstagramLink';
 
 export function Contact() {
+  const lang = useLang();
   const { t } = useTranslation();
 
   return (
@@ -40,7 +42,7 @@ export function Contact() {
                 <dt className="font-semibold text-espresso">Zidane</dt>
                 <dd>
                   <a
-                    {...whatsappLink}
+                    {...whatsappLink(lang)}
                     className="text-espresso border-b border-camel hover:border-espresso transition-colors"
                   >
                     +62 851-6862-8421
@@ -50,7 +52,7 @@ export function Contact() {
             </dl>
 
             <div>
-              <a {...whatsappLink} className="btn">
+              <a {...whatsappLink(lang)} className="btn">
                 <MessageCircle size={16} strokeWidth={1.6} />
                 {t('contact.methods.wa.button')}
               </a>
@@ -101,7 +103,7 @@ export function Contact() {
             <span className="gold-rule mx-auto mb-5" aria-hidden="true" />
             <p className="text-espresso">
               <span className="font-semibold">Zidane</span>{' '}
-              <a {...whatsappLink} className="hover:underline">
+              <a {...whatsappLink(lang)} className="hover:underline">
                 +62 851-6862-8421
               </a>
             </p>
@@ -125,7 +127,7 @@ export function Contact() {
       <section className="frame-inset bg-forest text-cream py-section-gap-mobile md:py-section-gap-desktop px-10">
         <SectionHeader tone="dark" title={t('contact.cta.title')} desc={t('contact.cta.desc')} />
         <Reveal className="mt-10 text-center">
-          <a {...whatsappLink} className="btn btn-light">
+          <a {...whatsappLink(lang)} className="btn btn-light">
             {t('contact.cta.button')} <span aria-hidden="true">→</span>
           </a>
         </Reveal>

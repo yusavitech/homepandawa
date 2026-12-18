@@ -1,13 +1,9 @@
 import { SplitTitle } from '../components/catalogue';
-import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 export function Privacy() {
   const { t } = useTranslation();
   const title = t('privacy.title');
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   return (
     <article className="mx-auto max-w-3xl px-6 py-20 text-espresso">

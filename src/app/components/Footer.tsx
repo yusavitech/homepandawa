@@ -1,9 +1,11 @@
-import { whatsappLink } from '../whatsapp';
+import { whatsappLink, WHATSAPP_DISPLAY } from '../whatsapp';
+import { useLang } from '../useLang';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link } from './LocalLink';
 import { InstagramLink } from './InstagramLink';
 
 export function Footer() {
+  const lang = useLang();
   const { t } = useTranslation();
 
   return (
@@ -18,7 +20,7 @@ export function Footer() {
             <p>{t('footer.desc')}</p>
           </div>
           <ul className="space-y-2 lg:justify-self-center">
-            <li><a {...whatsappLink}>WhatsApp +62 851-6862-8421</a></li>
+            <li><a {...whatsappLink(lang)}>WhatsApp {WHATSAPP_DISPLAY}</a></li>
             <li><a className="break-words" href="mailto:Yusavitocompanies@gmail.com">Yusavitocompanies@gmail.com</a></li>
             <li><InstagramLink /></li>
           </ul>

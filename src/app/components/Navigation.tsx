@@ -1,12 +1,15 @@
-import { Link, useLocation } from 'react-router';
+import { useLocation } from 'react-router';
+import { Link } from './LocalLink';
 import { useEffect, useState } from 'react';
+import { Link as RouterLink } from 'react-router';
+import { localizePath, rememberLang, stripLang, type Lang } from '../../i18n/locale';
 import { useTranslation } from 'react-i18next';
 import { Menu, X } from 'lucide-react';
 
 export function Navigation() {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
 
   const links = [
     { path: '/', label: t('nav.home') },
@@ -16,47 +19,46 @@ export function Navigation() {
     { path: '/contact', label: t('nav.contact') },
   ];
 
-  const isId = (i18n.resolvedLanguage || i18n.language)?.startsWith('id');
-
-  const setLanguage = (lang: 'id' | 'en') => {
-    i18n.changeLanguage(lang);
-    try {
-      localStorage.setItem('pandawa_language', lang);
-    } catch {}
-  };
+  const path = stripLang(location.pathname);
+  const isId = path !== location.pathname;
+  const languageLink = (lang: Lang) => localizePath(path, lang) + location.search;
 
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  const isActive = (path: string) =>
-    path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
+  const isActive = (linkPath: string) =>
+    linkPath === '/' ? path === '/' : path.startsWith(linkPath);
 
   const LangToggle = () => (
     <div className="flex items-center gap-1 text-[12px] font-medium tracking-[0.16em]">
-      <button
-        type="button"
-        onClick={() => setLanguage('id')}
-        aria-label="Pilih Bahasa Indonesia"
-        aria-pressed={isId}
+      <RouterLink
+        to={languageLink('id')}
+        onClick={() => rememberLang('id')}
+        hrefLang="id"
+        lang="id"
+        aria-label="Bahasa Indonesia"
+        aria-current={isId ? 'true' : undefined}
         className={`px-1.5 py-1 border-b transition-colors ${
           isId ? 'border-camel font-semibold' : 'border-transparent hover:border-camel'
         }`}
       >
         ID
-      </button>
+      </RouterLink>
       <span aria-hidden="true">/</span>
-      <button
-        type="button"
-        onClick={() => setLanguage('en')}
-        aria-label="Select English Language"
-        aria-pressed={!isId}
+      <RouterLink
+        to={languageLink('en')}
+        onClick={() => rememberLang('en')}
+        hrefLang="en"
+        lang="en"
+        aria-label="English"
+        aria-current={!isId ? 'true' : undefined}
         className={`px-1.5 py-1 border-b transition-colors ${
           !isId ? 'border-camel font-semibold' : 'border-transparent hover:border-camel'
         }`}
       >
         EN
-      </button>
+      </RouterLink>
     </div>
   );
 

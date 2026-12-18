@@ -1,4 +1,5 @@
 import { whatsappLink } from '../whatsapp';
+import { useLang } from '../useLang';
 import './Home.css';
 import { useTranslation } from 'react-i18next';
 import sinkVanity from '../assets/2874e70677e9347f1c498bc483444526782683b2.png';
@@ -7,6 +8,7 @@ import { VisualShowcase } from '../components/VisualShowcase';
 import { SectionHeader, SplitTitle } from '../components/catalogue';
 
 function WorkshopHero() {
+  const lang = useLang();
   const { t } = useTranslation();
   return (
     <section className="workshop-hero frame-inset bg-forest text-cream" aria-labelledby="hero-title">
@@ -19,7 +21,7 @@ function WorkshopHero() {
           </h1>
           <span className="gold-rule my-4 md:my-6" aria-hidden="true" />
           <p className="max-w-lg text-[15px] md:text-[17px] leading-snug mb-5 md:mb-7">{t('home.hero.desc')}</p>
-          <a {...whatsappLink} className="btn btn-light max-sm:w-full max-sm:px-2">{t('home.hero.chat')}</a>
+          <a {...whatsappLink(lang)} className="btn btn-light max-sm:w-full max-sm:px-2">{t('home.hero.chat')}</a>
           <dl className="mt-6 pt-5 md:mt-8 md:pt-6 border-t border-camel/45 flex gap-8 lg:gap-16">
             <div className="flex flex-col-reverse justify-end">
               <dt>{t('home.hero.dedicated')}</dt>
@@ -107,6 +109,7 @@ function ShippingDestinations() {
 }
 
 function Closing() {
+  const lang = useLang();
   const { t } = useTranslation();
   return (
     <section aria-labelledby="closing-heading" className="frame-inset bg-espresso text-cream">
@@ -123,7 +126,7 @@ function Closing() {
           <span className="gold-rule mt-6 mb-8" aria-hidden="true" />
           <p className="mb-8">{t('home.cta.description')}</p>
           <div className="flex flex-wrap gap-4 max-sm:flex-col">
-            <a {...whatsappLink} className="btn btn-light">{t('home.cta.button')}</a>
+            <a {...whatsappLink(lang)} className="btn btn-light">{t('home.cta.button')}</a>
             <a href="mailto:Yusavitocompanies@gmail.com" className="btn btn-outline-light">{t('home.cta.email')}</a>
           </div>
         </div>
