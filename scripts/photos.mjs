@@ -33,3 +33,9 @@ for (const file of await readdir(source)) {
     await (avif ? resized.avif({ quality: 43 }) : resized.webp({ quality: 76 })).toFile(dest);
   }));
 }
+
+// A 1200x630 JPEG for link previews (WhatsApp, LinkedIn, Facebook), which do not all read AVIF.
+const og = join(output, 'og-default.jpg');
+if (!(await stat(og).catch(() => null))) {
+  await sharp(join(source, 'hero-workshop.jpg')).rotate().resize(1200, 630, { position: 'attention' }).jpeg({ quality: 80, mozjpeg: true }).toFile(og);
+}

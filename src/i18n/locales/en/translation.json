@@ -229,13 +229,6 @@
         "name": "Bedroom Wardrobe",
         "desc": "A wardrobe made to fit your bedroom"
       }
-    },
-    "descriptions": {
-      "chr-03": "Round solid teak stool with turned legs.",
-      "snk-01": "Oval washbasin carved by hand from a single river stone.",
-      "snk-02": "Vessel washbasin carved from natural granite.",
-      "snk-03": "Hand-carved natural stone washbasin.",
-      "snk-05": "River stone washbasin in warm cream tones."
     }
   },
   "production": {

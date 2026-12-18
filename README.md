@@ -34,3 +34,13 @@ src/i18n/locales/     teks Inggris dan Indonesia
 ```
 
 Setiap pull request menjalankan CI (`.github/workflows/ci.yml`): instalasi bersih, `npm audit`, typecheck, dan build. Build gagal jika halaman prerender kehilangan H1, link WhatsApp, atau gambar responsifnya.
+
+## Bahasa dan URL
+
+Inggris ada di root (`/products`), Indonesia di bawah `/id` (`/id/products`). Bahasa ditentukan oleh URL, sehingga setiap halaman di-prerender dua kali dengan `hreflang`, canonical, Open Graph, dan JSON-LD. Pengunjung tidak pernah dialihkan otomatis: `LanguageSuggestion` membaca negara dari `/cdn-cgi/trace` milik Cloudflare dan hanya menawarkan bahasa lain lewat banner. Pilihan bahasa disimpan di cookie `lang`.
+
+Teks antarmuka ada di `src/i18n/locales`, teks produk (deskripsi, bahan) di `src/app/data/products.ts` dengan kolom `en` dan `id`, dan judul/deskripsi halaman di `src/app/metadata.ts`.
+
+## Deploy (Cloudflare)
+
+`wrangler.jsonc` menyajikan `dist/` sebagai Workers static assets. `public/_headers` berisi header keamanan dan cache. Build menghasilkan `sitemap.xml` dan `robots.txt` untuk `https://homepandawa.com`.

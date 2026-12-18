@@ -9,19 +9,22 @@ import { Production } from "./pages/Production";
 import { Contact } from "./pages/Contact";
 import { NotFound } from "./pages/NotFound";
 
-export const routes: RouteObject[] = [
-  {
-    path: "/",
-    Component: Root,
-    children: [
-      { index: true, Component: Home },
-      { path: "about", Component: About },
-      { path: "products", Component: Products },
-      { path: "products/:id", Component: ProductDetail },
-      { path: "production", Component: Production },
-      { path: "contact", Component: Contact },
-      { path: "privacy", Component: Privacy },
-      { path: "*", Component: NotFound },
-    ],
-  },
+const pages: RouteObject[] = [
+  { index: true, Component: Home },
+  { path: "about", Component: About },
+  { path: "products", Component: Products },
+  { path: "products/:id", Component: ProductDetail },
+  { path: "production", Component: Production },
+  { path: "contact", Component: Contact },
+  { path: "privacy", Component: Privacy },
+  { path: "*", Component: NotFound },
 ];
+
+// English at the root, Indonesian under /id with the same pages.
+export const routes: RouteObject[] = [
+  { path: "/id", Component: Root, children: pages },
+  { path: "/", Component: Root, children: pages },
+];
+
+/** Language-neutral paths of every page, used for prerendering and the sitemap. */
+export const pagePaths = ["/", "/about", "/products", "/production", "/contact", "/privacy"];

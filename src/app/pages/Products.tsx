@@ -1,36 +1,31 @@
 import { whatsappLink } from '../whatsapp';
+import { useLang } from '../useLang';
 import { useState, useMemo, useEffect } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
+import { Link } from '../components/LocalLink';
 import { ChevronDown, MessageCircle } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
 import { PRODUCTS, CATEGORIES } from '../data/products';
 import { SplitTitle } from '../components/catalogue';
 import { Photo, AssetPhoto } from '../components/WorkshopPhoto';
 
 const PRODUCTS_PER_PAGE = 12;
-type SortOption = 'newest' | 'name-az';
+type SortOption = 'catalogue' | 'name-az';
+
+const CATEGORY_IDS = new Set(CATEGORIES.map((c) => c.id));
 
 export function Products() {
-  const { i18n } = useTranslation();
-  const isId = (i18n.resolvedLanguage || i18n.language)?.startsWith('id');
+  const lang = useLang();
+  const isId = lang === 'id';
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const rawCategoryParam = searchParams.get('category') || 'all';
-  // Normalize 'dressoir' param to 'sideboard' internally
-  const categoryParam = rawCategoryParam === 'dressoir' ? 'sideboard' : rawCategoryParam;
-
-  // The static catalogue starts with all products. Apply URL filters after hydration.
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [sortBy, setSortBy] = useState<SortOption>('newest');
-  const [currentPage, setCurrentPage] = useState(1);
+  // The prerendered catalogue shows all products; URL filters apply after hydration so the markup matches.
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+  const rawCategory = searchParams.get('category') === 'dressoir' ? 'sideboard' : searchParams.get('category');
+  const activeCategory = hydrated && rawCategory && CATEGORY_IDS.has(rawCategory) ? rawCategory : 'all';
+  const requestedPage = hydrated ? Number(searchParams.get('page')) || 1 : 1;
+  const [sortBy, setSortBy] = useState<SortOption>('catalogue');
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
-
-  // Sync state with URL search param
-  useEffect(() => {
-    if (categoryParam) {
-      setActiveCategory(categoryParam);
-    }
-  }, [categoryParam]);
 
   // Determine active category label
   const activeTitle = useMemo(() => {
@@ -63,7 +58,14 @@ export function Products() {
   }, [filteredProducts, sortBy]);
 
   // Pagination
-  const totalPages = Math.ceil(sortedProducts.length / PRODUCTS_PER_PAGE);
+  const totalPages = Math.max(1, Math.ceil(sortedProducts.length / PRODUCTS_PER_PAGE));
+  const currentPage = Math.min(Math.max(1, Math.floor(requestedPage)), totalPages);
+  const setCurrentPage = (page: number) => {
+    const next = new URLSearchParams(searchParams);
+    if (page > 1) next.set('page', String(page));
+    else next.delete('page');
+    setSearchParams(next);
+  };
   const paginatedProducts = sortedProducts.slice(
     (currentPage - 1) * PRODUCTS_PER_PAGE,
     currentPage * PRODUCTS_PER_PAGE
@@ -73,16 +75,9 @@ export function Products() {
 
   // Category selection handler
   const handleSelectCategory = (categoryId: string) => {
-    setActiveCategory(categoryId);
-    setCurrentPage(1);
     setMobileDrawerOpen(false);
-    if (categoryId === 'all') {
-      setSearchParams({});
-    } else {
-      setSearchParams({ category: categoryId });
-    }
+    setSearchParams(categoryId === 'all' ? {} : { category: categoryId });
   };
-
 
   // Plain text Category List
   const CategoryNavList = () => (
@@ -167,7 +162,7 @@ export function Products() {
               </p>
               <div>
                 <label htmlFor="product-sort" className="sr-only">
-                  Sort products
+                  {isId ? 'Urutkan produk' : 'Sort products'}
                 </label>
                 <select
                   id="product-sort"
@@ -178,7 +173,7 @@ export function Products() {
                   }}
                   className="text-[13px] text-espresso bg-transparent border border-camel rounded-[4px] px-3 py-2 focus:outline-none cursor-pointer"
                 >
-                  <option value="newest">{isId ? 'Urutkan terbaru' : 'Sort by newest'}</option>
+                  <option value="catalogue">{isId ? 'Urutan katalog' : 'Catalogue order'}</option>
                   <option value="name-az">{isId ? 'Nama, A sampai Z' : 'Name, A to Z'}</option>
                 </select>
               </div>
@@ -223,7 +218,7 @@ export function Products() {
               <nav aria-label="Pagination" className="flex items-center justify-center flex-wrap gap-2 mt-16 pt-8 border-t border-espresso/15">
                 <button
                   type="button"
-                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  onClick={() => setCurrentPage(currentPage - 1)}
                   disabled={currentPage === 1}
                   className="px-3 py-1.5 eyebrow text-muted hover:text-espresso disabled:opacity-40 disabled:cursor-not-allowed"
                 >
@@ -246,7 +241,7 @@ export function Products() {
                 ))}
                 <button
                   type="button"
-                  onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                  onClick={() => setCurrentPage(currentPage + 1)}
                   disabled={currentPage === totalPages}
                   className="px-3 py-1.5 eyebrow text-muted hover:text-espresso disabled:opacity-40 disabled:cursor-not-allowed"
                 >
@@ -260,7 +255,7 @@ export function Products() {
 
       {/* Floating WhatsApp button */}
       <a
-        {...whatsappLink}
+        {...whatsappLink(lang)}
         className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-[4px] bg-espresso text-cream border border-camel flex items-center justify-center hover:bg-forest transition-colors duration-200"
         aria-label="Chat with Home Pandawa on WhatsApp"
       >

@@ -1,13 +1,12 @@
+// Cloudflare Workers static assets: serves the prerendered dist/ folder.
+// Build command: npm run build. Deploy command: npx wrangler deploy.
 {
-  // Cloudflare Workers (static assets) config for homepandawa.com
-  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "homepandawa",
   "compatibility_date": "2026-12-01",
   "previews": [],
   "assets": {
     "directory": "./dist",
-    // Prerendered pages live at /<route>/index.html; anything else falls back to the SPA shell.
-    "html_handling": "auto-trailing-slash",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
   }
 }

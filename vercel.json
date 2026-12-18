@@ -3,12 +3,41 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/", "destination": "/index.html" },
-    { "source": "/about", "destination": "/about/index.html" },
-    { "source": "/products", "destination": "/products/index.html" },
-    { "source": "/products/:id", "destination": "/products/:id/index.html" },
-    { "source": "/production", "destination": "/production/index.html" },
-    { "source": "/contact", "destination": "/contact/index.html" },
-    { "source": "/privacy", "destination": "/privacy/index.html" }
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/products",
+      "destination": "/products/index.html"
+    },
+    {
+      "source": "/products/:id",
+      "destination": "/products/:id/index.html"
+    },
+    {
+      "source": "/production",
+      "destination": "/production/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/id",
+      "destination": "/id/index.html"
+    },
+    {
+      "source": "/id/:path*",
+      "destination": "/id/:path*/index.html"
+    }
   ]
 }

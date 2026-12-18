@@ -1,15 +1,17 @@
 import { AssetPhoto } from '../components/WorkshopPhoto';
-import { whatsappLink } from '../whatsapp';
-import { useParams, Link } from 'react-router';
-import { useTranslation } from 'react-i18next';
+import { whatsappLink, productInquiry } from '../whatsapp';
+import { useLang } from '../useLang';
+import { useParams } from 'react-router';
+import { Link } from '../components/LocalLink';
+import { absoluteUrl, localizePath } from '../../i18n/locale';
 import { PRODUCTS, CATEGORIES } from '../data/products';
 import { MessageCircle, ArrowLeft } from 'lucide-react';
 import { SplitTitle } from '../components/catalogue';
 
 export function ProductDetail() {
+  const lang = useLang();
   const { id } = useParams<{ id: string }>();
-  const { t, i18n } = useTranslation();
-  const isId = (i18n.resolvedLanguage || i18n.language)?.startsWith('id');
+  const isId = lang === 'id';
   const product = PRODUCTS.find((p) => p.id === id);
 
   if (!product) {
@@ -44,22 +46,19 @@ export function ProductDetail() {
     ? 'Produk'
     : 'Products';
 
-  const isSink = product.category === 'sink-stone';
+  const isSink = product.category === 'sink-stone' && product.material.en.includes('stone');
+  const inquiry = whatsappLink(lang, productInquiry(lang, product.name, product.id, absoluteUrl(localizePath(`/products/${product.id}`, lang))));
 
   const bullets = (isSink ? SINK_BULLETS : WOOD_BULLETS).map(([id, en]) => (isId ? id : en));
 
   const specs = [
     {
       label: isId ? 'Bahan' : 'Material',
-      value: isSink
-        ? isId
-          ? 'Batu sungai alami, dipahat dengan tangan'
-          : 'Natural river stone, hand-carved'
-        : product.material || (isId ? 'Kayu jati reklamasi atau pilihan premium' : 'Reclaimed or premium selected teak'),
+      value: product.material[lang],
     },
     {
       label: isId ? 'Dimensi (P×L×T)' : 'Dimensions (W×D×H)',
-      value: product.dimensions || (isId ? 'Sesuai permintaan' : 'On request'),
+      value: product.dimensions,
     },
   ];
 
@@ -121,11 +120,11 @@ export function ProductDetail() {
             </dl>
 
             <p className="text-espresso/90 mb-10">
-              {t(`products.descriptions.${product.id}`, { defaultValue: product.description ?? '' })}
+              {product.description[lang]}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <a {...whatsappLink} className="btn">
+              <a {...inquiry} className="btn">
                 <MessageCircle size={16} strokeWidth={1.6} />
                 <span>{isId ? 'Konsultasi via WhatsApp' : 'Inquire on WhatsApp'}</span>
               </a>
@@ -148,7 +147,7 @@ export function ProductDetail() {
 
       {/* Floating WhatsApp button */}
       <a
-        {...whatsappLink}
+        {...inquiry}
         className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-[4px] bg-espresso text-cream border border-camel flex items-center justify-center hover:bg-forest transition-colors duration-200"
         aria-label="Chat on WhatsApp"
       >
