@@ -1,5 +1,6 @@
 import { LANGS, absoluteUrl, localizePath, type Lang } from '../i18n/locale';
 import { PRODUCTS } from './data/products';
+import { articleBySlug, articleImage } from './data/articles';
 import { WHATSAPP_NUMBER } from './whatsapp';
 import type { PageMeta } from './metadata';
 
@@ -45,6 +46,43 @@ function structuredData(path: string, lang: Lang) {
       })),
     });
   }
+  const article = path.startsWith('/articles/') && articleBySlug(path.slice('/articles/'.length));
+  if (article) {
+    const copy = article.copy[lang];
+    const url = absoluteUrl(localizePath(path, lang));
+    graph.push({
+      '@type': 'Article',
+      '@id': url + '#article',
+      headline: copy.title,
+      description: copy.description,
+      abstract: copy.summary,
+      inLanguage: lang,
+      datePublished: article.published,
+      dateModified: article.updated ?? article.published,
+      image: absoluteUrl(articleImage(article)),
+      mainEntityOfPage: url,
+      author: { '@id': ORGANIZATION['@id'] },
+      publisher: { '@id': ORGANIZATION['@id'] },
+    });
+    if (copy.faq.length) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: copy.faq.map(item => ({
+          '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      });
+    }
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        [lang === 'id' ? 'Beranda' : 'Home', '/'],
+        [lang === 'id' ? 'Artikel' : 'Articles', '/articles'],
+        [copy.title, path],
+      ].map(([name, href], index) => ({
+        '@type': 'ListItem', position: index + 1, name, item: absoluteUrl(localizePath(href, lang)),
+      })),
+    });
+  }
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 
@@ -63,7 +101,7 @@ export function headTags(meta: PageMeta, path: string, lang: Lang): Tag[] {
   }
   const og: Record<string, string> = {
     'og:site_name': 'Home Pandawa',
-    'og:type': meta.type === 'product' ? 'product' : 'website',
+    'og:type': meta.type,
     'og:title': meta.title,
     'og:description': meta.description,
     'og:url': url,

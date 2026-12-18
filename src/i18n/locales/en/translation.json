@@ -19,7 +19,8 @@
     "mobileTitle": "Collection Navigation",
     "mobileSubtitle": "Solid Teak Woodcraft",
     "consultation": "Design Consultation",
-    "place": "Kudus, Indonesia"
+    "place": "Kudus, Indonesia",
+    "articles": "Articles"
   },
   "footer": {
     "desc": "Supplying reclaimed teak furniture and natural stone sinks, made to order in Kudus, Central Java.",
@@ -79,8 +80,36 @@
       "button": "Chat on WhatsApp",
       "email": "Email us"
     },
-    "sinks": {
-      "title": "Stone sinks"
+    "collections": {
+      "title": "*Our* collections",
+      "desc": "Swipe through what we make, from hand-carved stone sinks to teak cabinets, chairs, sideboards and tables.",
+      "label": "Product collections",
+      "tabs": "Product types",
+      "prev": "Previous collection",
+      "next": "Next collection",
+      "see": "See all {{name}}",
+      "items": {
+        "sink-stone": {
+          "name": "Stone sinks",
+          "desc": "Carved by hand from single river stones. Every basin has its own shape and colour."
+        },
+        "cabinet": {
+          "name": "Cabinets",
+          "desc": "Wardrobes, bookcases and display cabinets in solid teak, built with mortise and tenon joints."
+        },
+        "chair": {
+          "name": "Chairs",
+          "desc": "Dining and lounge chairs in solid teak, with woven or plain seats."
+        },
+        "sideboard": {
+          "name": "Sideboards",
+          "desc": "Low sideboards and credenzas, often with slatted doors, made to your length."
+        },
+        "table": {
+          "name": "Tables",
+          "desc": "Dining and coffee tables in reclaimed teak, sized for your room."
+        }
+      }
     }
   },
   "showcase": {
@@ -326,5 +355,17 @@
     "title": "*Page* Not Found",
     "desc": "The page you're looking for doesn't exist.",
     "button": "Return Home"
+  },
+  "articles": {
+    "title": "*Articles* & guides",
+    "desc": "Notes from our Kudus workshop on teak, stone sinks, custom orders and shipping furniture from Indonesia.",
+    "read": "Read article",
+    "back": "All articles",
+    "minutes": "{{count}} min read",
+    "updated": "updated",
+    "summary": "Summary",
+    "points": "Key points",
+    "faq": "Frequently asked questions",
+    "cta": "Have a design in mind? Send it to us and we will advise on timber, finish and size."
   }
 }
