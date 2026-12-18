@@ -34,6 +34,10 @@ export interface DriftWallProps {
   overlayColor?: string;
   className?: string;
   style?: CSSProperties;
+  /** Accessible description of the whole gallery; the moving tiles themselves are hidden from assistive tech. */
+  label?: string;
+  pauseLabel?: string;
+  playLabel?: string;
 }
 
 interface ColumnMeta {
@@ -73,7 +77,10 @@ const DriftWall = ({
   grayscale = false,
   overlayColor = '#060010',
   className = '',
-  style
+  style,
+  label = 'Gallery',
+  pauseLabel = 'Pause gallery',
+  playLabel = 'Play gallery'
 }: DriftWallProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const planeRef = useRef<HTMLDivElement>(null);
@@ -94,6 +101,23 @@ const DriftWall = ({
   // Render the static gallery until the browser can check the motion preference.
   const [reduced, setReduced] = useState(true);
   const showFallback = reduced && reducedFallback != null;
+  // Animate only while the visitor wants it, the wall is on screen and the tab is visible.
+  const [playing, setPlaying] = useState(true);
+  const [inView, setInView] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
+
+  useEffect(() => {
+    const element = containerRef.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { rootMargin: '100px' });
+    observer.observe(element);
+    const onVisibility = () => setPageVisible(!document.hidden);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [showFallback]);
 
   useEffect(() => {
     setReduced(prefersReducedMotion());
@@ -153,7 +177,7 @@ const DriftWall = ({
   );
 
   useEffect(() => {
-    if (showFallback || reduced) return;
+    if (showFallback || reduced || !playing || !inView || !pageVisible) return;
     const animate = (ts: number) => {
       if (lastTsRef.current === null) lastTsRef.current = ts;
       const dt = Math.min(0.05, Math.max(0, ts - lastTsRef.current) / 1000);
@@ -193,13 +217,8 @@ const DriftWall = ({
       rafRef.current = null;
       lastTsRef.current = null;
     };
-  }, [baseVelocities, columnMeta, pauseOnHover, parallax, reduced, showFallback, applyPlaneTransform]);
+  }, [baseVelocities, columnMeta, pauseOnHover, parallax, reduced, showFallback, applyPlaneTransform, playing, inView, pageVisible]);
 
-  const activate = useCallback((id: string, index: number): void => {
-    activeIdRef.current = id;
-    hoveredColRef.current = index;
-    setActiveId(id);
-  }, []);
   const release = useCallback((): void => {
     activeIdRef.current = null;
     hoveredColRef.current = -1;
@@ -255,29 +274,13 @@ const DriftWall = ({
   const renderTile = (item: DriftWallItem, id: string, colIndex: number) => {
     const inner = (
       <span className="drift-wall__inner">
-        {item.content ?? <AssetPhoto src={item.image} alt={item.title ?? ''} sizes={`${tileWidth}px`} />}
+        {item.content ?? <AssetPhoto src={item.image} alt="" sizes={`${tileWidth}px`} />}
         <span className="drift-wall__overlay" aria-hidden="true" />
       </span>
     );
-    const commonProps = {
-      className: `drift-wall__tile${activeId === id ? ' is-active' : ''}`,
-      'data-tile-id': id,
-      'data-col': colIndex,
-      onFocus: () => activate(id, colIndex),
-      onBlur: release
-    };
-    if (item.href) {
-      return (
-        <a key={id} href={item.href} target="_blank" rel="noreferrer noopener" {...commonProps}>
-          {inner}
-        </a>
-      );
-    }
-    if (item.content) {
-      return <div key={id} {...commonProps}>{inner}</div>;
-    }
+    // Tiles repeat to fill the loop, so they stay out of the tab order and the accessibility tree.
     return (
-      <div key={id} tabIndex={0} role="button" aria-label={item.title ?? 'tile'} {...commonProps}>
+      <div key={id} className={`drift-wall__tile${activeId === id ? ' is-active' : ''}`} data-tile-id={id} data-col={colIndex}>
         {inner}
       </div>
     );
@@ -298,9 +301,19 @@ const DriftWall = ({
       }}
       onPointerLeave={handlePointerLeaveWall}
       role="group"
-      aria-label="Drifting wall of tiles"
+      aria-label={label}
     >
-      <div ref={planeRef} className="drift-wall__plane">
+      {!reduced && (
+        <button
+          type="button"
+          onClick={() => setPlaying(value => !value)}
+          aria-pressed={!playing}
+          className="absolute bottom-4 right-4 z-20 eyebrow !text-[11px] bg-cream/90 text-espresso border border-camel rounded-[4px] px-3 py-2 hover:bg-cream"
+        >
+          {playing ? pauseLabel : playLabel}
+        </button>
+      )}
+      <div ref={planeRef} className="drift-wall__plane" aria-hidden="true">
         {columnItems.map((col, c) => {
           const meta = columnMeta[c];
           const copies = Array.from({ length: meta.copies });

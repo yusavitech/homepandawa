@@ -215,7 +215,7 @@ export function Products() {
             )}
 
             {totalPages > 1 && (
-              <nav aria-label="Pagination" className="flex items-center justify-center flex-wrap gap-2 mt-16 pt-8 border-t border-espresso/15">
+              <nav aria-label={isId ? 'Halaman katalog' : 'Pagination'} className="flex items-center justify-center flex-wrap gap-2 mt-16 pt-8 border-t border-espresso/15">
                 <button
                   type="button"
                   onClick={() => setCurrentPage(currentPage - 1)}
@@ -257,7 +257,7 @@ export function Products() {
       <a
         {...whatsappLink(lang)}
         className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-[4px] bg-espresso text-cream border border-camel flex items-center justify-center hover:bg-forest transition-colors duration-200"
-        aria-label="Chat with Home Pandawa on WhatsApp"
+        aria-label={isId ? 'Chat dengan Home Pandawa lewat WhatsApp' : 'Chat with Home Pandawa on WhatsApp'}
       >
         <MessageCircle size={24} strokeWidth={1.6} />
       </a>

@@ -44,3 +44,7 @@ Teks antarmuka ada di `src/i18n/locales`, teks produk (deskripsi, bahan) di `src
 ## Deploy (Cloudflare)
 
 `wrangler.jsonc` menyajikan `dist/` sebagai Workers static assets. `public/_headers` berisi header keamanan dan cache. Build menghasilkan `sitemap.xml` dan `robots.txt` untuk `https://homepandawa.com`.
+
+## Analitik
+
+Set variabel build `VITE_GA_ID` (ID Google Analytics 4) untuk mengaktifkan GA4. Setiap klik WhatsApp atau email (`data-cta`) dicatat sebagai event `generate_lead`. Tanpa variabel ini tidak ada script analitik yang dimuat. Cloudflare Web Analytics bisa diaktifkan langsung dari dasbor Cloudflare tanpa perubahan kode.

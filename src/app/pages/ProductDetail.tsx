@@ -67,7 +67,7 @@ export function ProductDetail() {
       {/* Breadcrumb */}
       <div className="border-b border-camel/40">
         <nav
-          aria-label="Breadcrumb"
+          aria-label={isId ? 'Navigasi jejak' : 'Breadcrumb'}
           className="max-w-7xl mx-auto px-6 lg:px-10 py-4 eyebrow text-muted flex flex-wrap items-center justify-center gap-2"
         >
           <Link to="/" className="hover:text-espresso transition-colors">
@@ -149,7 +149,7 @@ export function ProductDetail() {
       <a
         {...inquiry}
         className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-[4px] bg-espresso text-cream border border-camel flex items-center justify-center hover:bg-forest transition-colors duration-200"
-        aria-label="Chat on WhatsApp"
+        aria-label={isId ? 'Chat lewat WhatsApp' : 'Chat on WhatsApp'}
       >
         <MessageCircle size={24} strokeWidth={1.6} />
       </a>

@@ -69,7 +69,7 @@ export function Contact() {
 
             <div className="mb-10 border-t border-b border-espresso/15 py-3">
               <a
-                href="mailto:Yusavitocompanies@gmail.com"
+                href="mailto:Yusavitocompanies@gmail.com" data-cta="email"
                 className="text-espresso border-b border-camel hover:border-espresso transition-colors break-all"
               >
                 Yusavitocompanies@gmail.com
@@ -77,7 +77,7 @@ export function Contact() {
             </div>
 
             <div>
-              <a href="mailto:Yusavitocompanies@gmail.com" className="btn">
+              <a href="mailto:Yusavitocompanies@gmail.com" data-cta="email" className="btn">
                 <Mail size={16} strokeWidth={1.6} />
                 {t('contact.methods.email.button')}
               </a>
@@ -111,7 +111,7 @@ export function Contact() {
           <Reveal delay={200}>
             <h3 className="text-[22px] mb-4"><SplitTitle text={t('contact.info.email')} /></h3>
             <span className="gold-rule mx-auto mb-5" aria-hidden="true" />
-            <a href="mailto:Yusavitocompanies@gmail.com" className="text-espresso hover:underline break-all">
+            <a href="mailto:Yusavitocompanies@gmail.com" data-cta="email" className="text-espresso hover:underline break-all">
               Yusavitocompanies@gmail.com
             </a>
           </Reveal>
