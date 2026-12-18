@@ -84,7 +84,10 @@
     }
   },
   "showcase": {
-    "title": "*Glimpse* of Our Art"
+    "title": "*Glimpse* of Our Art",
+    "label": "Gallery of furniture and stone sinks made in our Kudus workshop",
+    "pause": "Pause gallery",
+    "play": "Play gallery"
   },
   "about": {
     "stats": {

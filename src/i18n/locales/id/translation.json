@@ -84,7 +84,10 @@
     }
   },
   "showcase": {
-    "title": "*Sekilas* Karya Kriya Kami"
+    "title": "*Sekilas* Karya Kriya Kami",
+    "label": "Galeri furnitur dan wastafel batu buatan workshop kami di Kudus",
+    "pause": "Jeda galeri",
+    "play": "Putar galeri"
   },
   "about": {
     "stats": {

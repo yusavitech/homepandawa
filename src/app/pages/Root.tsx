@@ -4,6 +4,7 @@ import { pageMetadata } from '../metadata';
 import { useEffect, useLayoutEffect } from 'react';
 import { langFromPath, stripLang } from '../../i18n/locale';
 import { applyHead } from '../head';
+import { trackPageView } from '../analytics';
 import { LanguageSuggestion } from '../components/LanguageSuggestion';
 import { Outlet, useLocation, useNavigationType } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -42,7 +43,8 @@ export function Root() {
   }, [i18n, lang]);
   useEffect(() => {
     applyHead(pageMetadata(path, lang), path, lang);
-  }, [path, lang]);
+    trackPageView(pathname);
+  }, [path, lang, pathname]);
   // New pages start at the top; Back and Forward keep the browser's restored position.
   const navigationType = useNavigationType();
   useEffect(() => {
