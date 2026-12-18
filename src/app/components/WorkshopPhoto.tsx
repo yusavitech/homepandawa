@@ -1,14 +1,54 @@
-import NextImage, { type ImageLoaderProps } from 'next/image.js';
-import { ImageConfigContext } from 'next/dist/shared/lib/image-config-context.shared-runtime.js';
-import { imageConfigDefault } from 'next/dist/shared/lib/image-config.js';
+import type { CSSProperties } from 'react';
 import widths from '../../photo-widths.json';
 import { mobileHero } from '../mobileHero';
 
-// Node exposes the CommonJS default differently from Vite's browser bundle.
-const Image = ('default' in NextImage ? NextImage.default : NextImage) as typeof NextImage;
-const imageConfig = { ...imageConfigDefault, ...widths };
-const tileConfig = { ...imageConfig, deviceSizes: [200, 384, 640], imageSizes: [] };
-const assetLoader = ({ src, width }: ImageLoaderProps) => src.replace(/-\d+(?=\.(webp|avif)$)/, `-${width}`);
+type Loader = (src: string, width: number) => string;
+
+const allWidths = [...widths.imageSizes, ...widths.deviceSizes].sort((a, b) => a - b);
+const tileWidths = [200, 384, 640];
+const fillStyle: CSSProperties = {
+  position: 'absolute', height: '100%', width: '100%', left: 0, top: 0, right: 0, bottom: 0, color: 'transparent',
+};
+
+// Offer only candidates a browser could pick for the given `sizes`, as next/image did.
+function candidateWidths(sizes: string, available: number[], smallestDevice: number) {
+  const viewport = [...sizes.matchAll(/(^|\s)(\d+(?:\.\d+)?)vw/g)].map(match => Number(match[2]));
+  if (!viewport.length) return available;
+  const minimum = smallestDevice * Math.min(...viewport) / 100;
+  return available.filter(width => width >= minimum);
+}
+
+function ResponsiveImage({ src, alt, sizes, loader, available = allWidths, eager, priority, className, style }: {
+  src: string;
+  alt: string;
+  sizes: string;
+  loader: Loader;
+  available?: number[];
+  eager: boolean;
+  priority: 'high' | 'low' | 'auto';
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const candidates = candidateWidths(sizes, available, available === tileWidths ? 200 : widths.deviceSizes[0]);
+  const srcSet = candidates.map(width => `${loader(src, width)} ${width}w`).join(', ');
+  return (
+    <img
+      alt={alt}
+      // React 18 only passes the lowercase attribute through without a warning.
+      {...{ fetchpriority: priority }}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      draggable={false}
+      className={className}
+      style={{ ...fillStyle, ...style }}
+      sizes={sizes}
+      srcSet={srcSet}
+      src={loader(src, candidates[candidates.length - 1])}
+    />
+  );
+}
+
+const assetLoader: Loader = (src, width) => src.replace(/-\d+(?=\.(webp|avif)$)/, `-${width}`);
 
 export function AssetPhoto({ src, alt, sizes, eager = false, className = 'object-cover' }: {
   src: string;
@@ -18,14 +58,13 @@ export function AssetPhoto({ src, alt, sizes, eager = false, className = 'object
   className?: string;
 }) {
   return (
-    <ImageConfigContext.Provider value={sizes === '200px' ? tileConfig : imageConfig}>
-      <Image src={src} alt={alt} sizes={sizes} loader={assetLoader} fill draggable={false}
-        className={className} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'low'} />
-    </ImageConfigContext.Provider>
+    <ResponsiveImage src={src} alt={alt} sizes={sizes} loader={assetLoader}
+      available={sizes === '200px' ? tileWidths : allWidths}
+      eager={eager} priority={eager ? 'high' : 'low'} className={className} />
   );
 }
 
-const photoLoader = ({ src, width }: ImageLoaderProps) => {
+const photoLoader: Loader = (src, width) => {
   const format = /\/(hero-|oldwood-pile|process-warehouse)/.test(src) ? 'avif' : 'webp';
   return src.replace('/photos/', '/photos/responsive/').replace(/\.jpg$/, `-${width}.${format}`);
 };
@@ -53,18 +92,15 @@ export function Photo({ name, sizes, eager = false }: { name: PhotoName; sizes: 
   const background = name === 'hero-workshop';
   const immediate = eager || name.startsWith('hero-');
   const image = (
-    <ImageConfigContext.Provider value={imageConfig}>
-      <Image
-        src={`/photos/${name}.jpg`}
-        alt={alt}
-        fill
-        loader={photoLoader}
-        sizes={sizes}
-        loading={immediate ? 'eager' : 'lazy'}
-        fetchPriority={background || eager ? 'high' : immediate ? 'auto' : 'low'}
-        style={{ objectFit: 'cover', objectPosition, filter: 'none', mixBlendMode: 'normal' }}
-      />
-    </ImageConfigContext.Provider>
+    <ResponsiveImage
+      src={`/photos/${name}.jpg`}
+      alt={alt}
+      loader={photoLoader}
+      sizes={sizes}
+      eager={immediate}
+      priority={background || eager ? 'high' : immediate ? 'auto' : 'low'}
+      style={{ objectFit: 'cover', objectPosition }}
+    />
   );
   if (!background) return image;
   return (

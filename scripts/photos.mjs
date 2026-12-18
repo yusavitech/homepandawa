@@ -3,8 +3,9 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 import widths from '../src/photo-widths.json' with { type: 'json' };
 
-const source = 'public/photos';
-const output = join(source, 'responsive');
+const source = 'assets/photos';
+const output = 'public/photos/responsive';
+
 await mkdir(output, { recursive: true });
 
 // Bound the number of concurrent encoders on small build machines.
