@@ -66,12 +66,12 @@ const pages: Record<string, Record<Lang, { title: string; description: string }>
   },
   '/articles': {
     en: {
-      title: 'Articles on teak furniture, stone sinks and export | Home Pandawa',
-      description: 'Guides from our Kudus workshop: reclaimed teak, river stone sinks, custom orders and shipping furniture from Indonesia.',
+      title: 'Blog: teak furniture, stone sinks and sustainable wood | Home Pandawa',
+      description: 'Guides from our Kudus workshop on reclaimed teak, river stone sinks and bathroom ideas, and how to choose furniture that lasts.',
     },
     id: {
-      title: 'Artikel seputar furnitur jati, wastafel batu dan ekspor | Home Pandawa',
-      description: 'Panduan dari workshop kami di Kudus: jati daur ulang, wastafel batu kali, pesanan custom dan pengiriman furnitur dari Indonesia.',
+      title: 'Blog seputar furnitur jati, wastafel batu dan kayu ramah lingkungan | Home Pandawa',
+      description: 'Panduan dari workshop kami di Kudus seputar jati daur ulang, wastafel batu kali, inspirasi kamar mandi dan cara memilih furnitur yang awet.',
     },
   },
   '/privacy': {

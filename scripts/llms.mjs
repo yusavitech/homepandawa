@@ -25,7 +25,7 @@ try {
 ## Pages
 ${['/', '/about', '/products', '/production', '/contact', '/articles'].map(line).join('\n')}
 
-## Articles
+## Blog
 ${ARTICLES.map(article => line('/articles/' + article.slug)).join('\n')}
 `);
   console.log('Wrote llms.txt');

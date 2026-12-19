@@ -20,7 +20,7 @@
     "mobileSubtitle": "Kriya Jati Solid",
     "consultation": "Konsultasi Desain",
     "place": "Kudus, Indonesia",
-    "articles": "Artikel"
+    "articles": "Blog"
   },
   "footer": {
     "desc": "Kami memasok mebel jati daur ulang dan wastafel batu alam sesuai pesanan di Kudus, Jawa Tengah.",
@@ -357,10 +357,10 @@
     "button": "Kembali ke Beranda"
   },
   "articles": {
-    "title": "*Artikel* & panduan",
-    "desc": "Catatan dari workshop kami di Kudus seputar jati, wastafel batu, pesanan custom dan pengiriman furnitur dari Indonesia.",
+    "title": "*Blog*",
+    "desc": "Catatan dan panduan dari workshop kami di Kudus seputar jati daur ulang, wastafel batu alam dan furnitur yang awet.",
     "read": "Baca artikel",
-    "back": "Semua artikel",
+    "back": "Kembali ke blog",
     "minutes": "{{count}} menit baca",
     "updated": "diperbarui",
     "summary": "Ringkasan",
