@@ -19,7 +19,8 @@
     "mobileTitle": "Navigasi Koleksi",
     "mobileSubtitle": "Kriya Jati Solid",
     "consultation": "Konsultasi Desain",
-    "place": "Kudus, Indonesia"
+    "place": "Kudus, Indonesia",
+    "articles": "Blog"
   },
   "footer": {
     "desc": "Kami memasok mebel jati daur ulang dan wastafel batu alam sesuai pesanan di Kudus, Jawa Tengah.",
@@ -34,11 +35,11 @@
     },
     "browser": {
       "title": "Pilihan bahasa",
-      "text": "Saat Anda memilih bahasa, kami menyimpan pilihan itu di peramban Anda. Untuk menghapusnya, bersihkan data situs."
+      "text": "Saat Anda memilih bahasa, kami menyimpan pilihan itu dalam cookie kecil bernama \"lang\" selama satu tahun. Untuk menghapusnya, bersihkan data situs."
     },
     "services": {
       "title": "Layanan lain",
-      "text": "Penyedia hosting menerima alamat IP Anda dan permintaan halaman untuk menampilkan situs. Peramban Anda menghubungi Google Fonts untuk memuat huruf. WhatsApp dan Instagram menangani kunjungan dan pesan sesuai kebijakan privasi masing-masing. Anda bisa mengubah teks pesan WhatsApp sebelum mengirimnya."
+      "text": "Penyedia hosting kami, Cloudflare, menerima alamat IP dan permintaan halaman untuk menampilkan situs, dan memakai perkiraan negara Anda hanya untuk menyarankan bahasa. Jika analitik aktif, Google Analytics menerima data kunjungan halaman dan klik tombol kontak tanpa identitas Anda. Huruf dimuat dari situs kami sendiri. WhatsApp dan Instagram menangani kunjungan dan pesan sesuai kebijakan privasi masing-masing. Anda bisa mengubah teks pesan WhatsApp sebelum mengirimnya."
     },
     "contact": {
       "title": "Pertanyaan tentang data Anda",
@@ -79,8 +80,36 @@
       "button": "Chat via WhatsApp",
       "email": "Kirim email"
     },
-    "sinks": {
-      "title": "Wastafel batu alam"
+    "collections": {
+      "title": "*Koleksi* kami",
+      "desc": "Geser untuk melihat yang kami buat, dari wastafel batu pahat tangan sampai lemari, kursi, dressoir dan meja jati.",
+      "label": "Koleksi produk",
+      "tabs": "Jenis produk",
+      "prev": "Koleksi sebelumnya",
+      "next": "Koleksi berikutnya",
+      "see": "Lihat semua {{name}}",
+      "items": {
+        "sink-stone": {
+          "name": "Wastafel batu",
+          "desc": "Dipahat tangan dari satu batu kali utuh. Setiap bak punya bentuk dan warna sendiri."
+        },
+        "cabinet": {
+          "name": "Lemari",
+          "desc": "Lemari pakaian, rak buku dan lemari pajangan dari jati solid dengan sambungan purus."
+        },
+        "chair": {
+          "name": "Kursi",
+          "desc": "Kursi makan dan kursi santai dari jati solid, dengan dudukan anyam atau polos."
+        },
+        "sideboard": {
+          "name": "Dressoir",
+          "desc": "Dressoir dan bufet rendah, sering dengan pintu kisi, dibuat sesuai panjang yang Anda butuhkan."
+        },
+        "table": {
+          "name": "Meja",
+          "desc": "Meja makan dan meja tamu dari jati daur ulang, menyesuaikan ukuran ruangan Anda."
+        }
+      }
     }
   },
   "showcase": {
@@ -326,5 +355,17 @@
     "title": "*Halaman* Tidak Ditemukan",
     "desc": "Halaman yang Anda cari tidak ada.",
     "button": "Kembali ke Beranda"
+  },
+  "articles": {
+    "title": "*Blog*",
+    "desc": "Catatan dan panduan dari workshop kami di Kudus seputar jati daur ulang, wastafel batu alam dan furnitur yang awet.",
+    "read": "Baca artikel",
+    "back": "Kembali ke blog",
+    "minutes": "{{count}} menit baca",
+    "updated": "diperbarui",
+    "summary": "Ringkasan",
+    "points": "Poin penting",
+    "faq": "Pertanyaan yang sering diajukan",
+    "cta": "Punya desain? Kirimkan ke kami dan kami bantu soal kayu, finishing dan ukurannya."
   }
 }

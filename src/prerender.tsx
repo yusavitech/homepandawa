@@ -4,6 +4,7 @@ import i18n from './i18n/config';
 import { LANGS, localizePath, type Lang } from './i18n/locale';
 import { routes, pagePaths } from './app/routes';
 import { PRODUCTS } from './app/data/products';
+import { ARTICLES } from './app/data/articles';
 import { mobileHero } from './app/mobileHero';
 import { pageMetadata } from './app/metadata';
 import { renderHead } from './app/head';
@@ -11,7 +12,7 @@ import { renderHead } from './app/head';
 /** Every page in every language, plus the 404 page (English). */
 export const staticPages: { path: string; neutral: string; lang: Lang }[] = [
   ...LANGS.flatMap(lang =>
-    [...pagePaths, ...PRODUCTS.map(product => '/products/' + product.id)].map(neutral => ({
+    [...pagePaths, ...PRODUCTS.map(product => '/products/' + product.id), ...ARTICLES.map(article => '/articles/' + article.slug)].map(neutral => ({
       path: localizePath(neutral, lang), neutral, lang,
     }))),
   { path: '/404', neutral: '/404', lang: 'en' },

@@ -297,7 +297,7 @@ export const PRODUCTS: Product[] = [
     category: 'sink-stone',
     image: waterSinkImg2,
     badge: null,
-    description: { en: 'Vessel washbasin carved from natural granite.', id: 'Wastafel meja yang dipahat dari granit alam.' },
+    description: { en: 'Oval vessel washbasin carved by hand from a single natural river stone.', id: 'Wastafel meja oval yang dipahat dengan tangan dari satu batu kali alami.' },
     material: { en: 'Natural river stone, hand-carved', id: 'Batu kali alami, dipahat dengan tangan' },
     dimensions: '48 × 40 × 14 cm',
     finish: 'Fine Chiseled / Polished Basin',

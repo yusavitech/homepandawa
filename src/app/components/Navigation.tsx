@@ -16,7 +16,7 @@ export function Navigation() {
     { path: '/about', label: t('nav.about') },
     { path: '/products', label: t('nav.products') },
     { path: '/production', label: t('nav.production') },
-    { path: '/contact', label: t('nav.contact') },
+    { path: '/articles', label: t('nav.articles') },
   ];
 
   const path = stripLang(location.pathname);

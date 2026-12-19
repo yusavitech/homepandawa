@@ -79,7 +79,10 @@ export function VisualShowcase() {
           tileHeight={260}
           gap={12}
           radius={8}
-          overlayColor="rgba(59, 47, 37, 0.05)"
+          overlayColor="transparent"
+          dim={1}
+          grayscale={false}
+          fade={0.25}
           label={t('showcase.label')}
           pauseLabel={t('showcase.pause')}
           playLabel={t('showcase.play')}

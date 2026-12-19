@@ -1,4 +1,5 @@
 import { PRODUCTS, CATEGORIES } from './data/products';
+import { articleBySlug, articleImage } from './data/articles';
 import type { Lang } from '../i18n/locale';
 
 export interface PageMeta {
@@ -6,7 +7,7 @@ export interface PageMeta {
   description: string;
   /** Absolute path of the share image. */
   image: string;
-  type: 'website' | 'product';
+  type: 'website' | 'product' | 'article';
   notFound?: boolean;
 }
 
@@ -63,6 +64,16 @@ const pages: Record<string, Record<Lang, { title: string; description: string }>
       description: 'Kirim gambar desain atau tanyakan produk lewat WhatsApp atau email. Kami melayani pembeli di Indonesia dan luar negeri.',
     },
   },
+  '/articles': {
+    en: {
+      title: 'Blog: teak furniture, stone sinks and sustainable wood | Home Pandawa',
+      description: 'Guides from our Kudus workshop on reclaimed teak, river stone sinks and bathroom ideas, and how to choose furniture that lasts.',
+    },
+    id: {
+      title: 'Blog seputar furnitur jati, wastafel batu dan kayu ramah lingkungan | Home Pandawa',
+      description: 'Panduan dari workshop kami di Kudus seputar jati daur ulang, wastafel batu kali, inspirasi kamar mandi dan cara memilih furnitur yang awet.',
+    },
+  },
   '/privacy': {
     en: {
       title: 'Privacy policy | Home Pandawa',
@@ -96,6 +107,11 @@ export function pageMetadata(path: string, lang: Lang): PageMeta {
       image: product.image,
       type: 'product',
     };
+  }
+  const article = clean.startsWith('/articles/') && articleBySlug(clean.slice('/articles/'.length));
+  if (article) {
+    const copy = article.copy[lang];
+    return { title: `${copy.title} | Home Pandawa`, description: copy.description, image: articleImage(article), type: 'article' };
   }
   return { ...notFound[lang], image: DEFAULT_IMAGE, type: 'website', notFound: true };
 }
