@@ -108,7 +108,7 @@ function Closing() {
           <p className="mb-8">{t('home.cta.description')}</p>
           <div className="flex flex-wrap gap-4 max-sm:flex-col">
             <a {...whatsappLink(lang)} className="btn btn-light">{t('home.cta.button')}</a>
-            <a href="mailto:Yusavitocompanies@gmail.com" data-cta="email" className="btn btn-outline-light">{t('home.cta.email')}</a>
+            <a href="mailto:halo@homepandawa.com" data-cta="email" className="btn btn-outline-light">{t('home.cta.email')}</a>
           </div>
         </div>
       </div>

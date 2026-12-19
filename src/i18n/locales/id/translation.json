@@ -35,11 +35,11 @@
     },
     "browser": {
       "title": "Pilihan bahasa",
-      "text": "Saat Anda memilih bahasa, kami menyimpan pilihan itu di peramban Anda. Untuk menghapusnya, bersihkan data situs."
+      "text": "Saat Anda memilih bahasa, kami menyimpan pilihan itu dalam cookie kecil bernama \"lang\" selama satu tahun. Untuk menghapusnya, bersihkan data situs."
     },
     "services": {
       "title": "Layanan lain",
-      "text": "Penyedia hosting menerima alamat IP Anda dan permintaan halaman untuk menampilkan situs. Peramban Anda menghubungi Google Fonts untuk memuat huruf. WhatsApp dan Instagram menangani kunjungan dan pesan sesuai kebijakan privasi masing-masing. Anda bisa mengubah teks pesan WhatsApp sebelum mengirimnya."
+      "text": "Penyedia hosting kami, Cloudflare, menerima alamat IP dan permintaan halaman untuk menampilkan situs, dan memakai perkiraan negara Anda hanya untuk menyarankan bahasa. Jika analitik aktif, Google Analytics menerima data kunjungan halaman dan klik tombol kontak tanpa identitas Anda. Huruf dimuat dari situs kami sendiri. WhatsApp dan Instagram menangani kunjungan dan pesan sesuai kebijakan privasi masing-masing. Anda bisa mengubah teks pesan WhatsApp sebelum mengirimnya."
     },
     "contact": {
       "title": "Pertanyaan tentang data Anda",

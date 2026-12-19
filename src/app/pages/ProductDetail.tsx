@@ -1,5 +1,6 @@
 import { AssetPhoto } from '../components/WorkshopPhoto';
 import { whatsappLink, productInquiry } from '../whatsapp';
+import { orderSpecs } from '../business';
 import { useLang } from '../useLang';
 import { useParams } from 'react-router';
 import { Link } from '../components/LocalLink';
@@ -60,6 +61,7 @@ export function ProductDetail() {
       label: isId ? 'Dimensi (P×L×T)' : 'Dimensions (W×D×H)',
       value: product.dimensions,
     },
+    ...orderSpecs(lang),
   ];
 
   return (
