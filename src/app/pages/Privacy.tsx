@@ -16,8 +16,8 @@ export function Privacy() {
           <p>{t(`privacy.${key}.text`)}</p>
         </section>
       ))}
-      <a className="underline underline-offset-4 break-all" href="mailto:Yusavitocompanies@gmail.com">
-        Yusavitocompanies@gmail.com
+      <a className="underline underline-offset-4 break-all" href="mailto:halo@homepandawa.com">
+        halo@homepandawa.com
       </a>
     </article>
   );
