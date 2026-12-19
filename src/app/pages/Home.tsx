@@ -3,9 +3,10 @@ import { useLang } from '../useLang';
 import './Home.css';
 import { useTranslation } from 'react-i18next';
 import sinkVanity from '../assets/2874e70677e9347f1c498bc483444526782683b2.png';
-import { AssetPhoto, Photo, type PhotoName } from '../components/WorkshopPhoto';
+import { AssetPhoto, Photo } from '../components/WorkshopPhoto';
 import { VisualShowcase } from '../components/VisualShowcase';
-import { SectionHeader, SplitTitle } from '../components/catalogue';
+import { SplitTitle } from '../components/catalogue';
+import { CollectionCarousel } from '../components/CollectionCarousel';
 
 function WorkshopHero() {
   const lang = useLang();
@@ -40,26 +41,6 @@ function WorkshopHero() {
           <div className="absolute bottom-[-4%] left-[-19%] w-[45%] aspect-[4/5] border-8 border-cream shadow-xl">
             <AssetPhoto src={sinkVanity} alt="Round stone sink on a wooden vanity with slatted doors." eager sizes="(min-width: 1280px) 194px, (orientation: landscape) and (max-height: 540px) and (min-width: 560px) 10vw, (min-width: 768px) calc(16vw - 16px), (orientation: landscape) and (min-width: 560px) 14vw, (min-width: 514px) 146px, calc(37vw - 46px)" />
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const sinkPhotos: PhotoName[] = ['sink-raw', 'sink-carving', 'sink-yard', 'sink-detail'];
-
-function StoneSinks() {
-  const { t } = useTranslation();
-  return (
-    <section className="bg-beige py-section-gap-mobile md:py-section-gap-desktop">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <SectionHeader title={t('home.sinks.title')} className="mb-12" />
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
-          {sinkPhotos.map(name => (
-            <div key={name} className="relative aspect-[3/4]">
-              <Photo name={name} sizes="(min-width: 1280px) 282px, (min-width: 1024px) calc(25vw - 38px), (min-width: 768px) calc(25vw - 30px), calc(50vw - 30px)" />
-            </div>
-          ))}
         </div>
       </div>
     </section>
@@ -142,7 +123,7 @@ export function Home() {
       <VisualShowcase />
       <PhotoStrip />
       <ShippingDestinations />
-      <StoneSinks />
+      <CollectionCarousel />
       <Closing />
     </>
   );

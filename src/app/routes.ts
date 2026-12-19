@@ -8,6 +8,8 @@ import { ProductDetail } from "./pages/ProductDetail";
 import { Production } from "./pages/Production";
 import { Contact } from "./pages/Contact";
 import { NotFound } from "./pages/NotFound";
+import { Articles } from "./pages/Articles";
+import { Article } from "./pages/Article";
 
 const pages: RouteObject[] = [
   { index: true, Component: Home },
@@ -16,6 +18,8 @@ const pages: RouteObject[] = [
   { path: "products/:id", Component: ProductDetail },
   { path: "production", Component: Production },
   { path: "contact", Component: Contact },
+  { path: "articles", Component: Articles },
+  { path: "articles/:slug", Component: Article },
   { path: "privacy", Component: Privacy },
   { path: "*", Component: NotFound },
 ];
@@ -27,4 +31,4 @@ export const routes: RouteObject[] = [
 ];
 
 /** Language-neutral paths of every page, used for prerendering and the sitemap. */
-export const pagePaths = ["/", "/about", "/products", "/production", "/contact", "/privacy"];
+export const pagePaths = ["/", "/about", "/products", "/production", "/contact", "/articles", "/privacy"];

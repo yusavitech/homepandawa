@@ -8,7 +8,7 @@
   },
   "scripts": {
     "prebuild": "node scripts/photos.mjs",
-    "build": "vite build && node scripts/prerender.mjs",
+    "build": "vite build && node scripts/prerender.mjs && node scripts/llms.mjs",
     "predev": "node scripts/photos.mjs",
     "dev": "vite --host",
     "preview": "vite preview",
