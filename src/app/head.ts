@@ -76,7 +76,7 @@ function structuredData(path: string, lang: Lang) {
       '@type': 'BreadcrumbList',
       itemListElement: [
         [lang === 'id' ? 'Beranda' : 'Home', '/'],
-        [lang === 'id' ? 'Artikel' : 'Articles', '/articles'],
+        ['Blog', '/articles'],
         [copy.title, path],
       ].map(([name, href], index) => ({
         '@type': 'ListItem', position: index + 1, name, item: absoluteUrl(localizePath(href, lang)),

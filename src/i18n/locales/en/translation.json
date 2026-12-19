@@ -20,7 +20,7 @@
     "mobileSubtitle": "Solid Teak Woodcraft",
     "consultation": "Design Consultation",
     "place": "Kudus, Indonesia",
-    "articles": "Articles"
+    "articles": "Blog"
   },
   "footer": {
     "desc": "Supplying reclaimed teak furniture and natural stone sinks, made to order in Kudus, Central Java.",
@@ -357,10 +357,10 @@
     "button": "Return Home"
   },
   "articles": {
-    "title": "*Articles* & guides",
-    "desc": "Notes from our Kudus workshop on teak, stone sinks, custom orders and shipping furniture from Indonesia.",
+    "title": "*Blog*",
+    "desc": "Notes and guides from our Kudus workshop on reclaimed teak, natural stone sinks and furniture made to last.",
     "read": "Read article",
-    "back": "All articles",
+    "back": "Back to blog",
     "minutes": "{{count}} min read",
     "updated": "updated",
     "summary": "Summary",
