@@ -36,7 +36,7 @@ try {
     assert.doesNotMatch(html, /src="\/src\//);
     assert.doesNotMatch(html, /class="reveal (?!is-visible)/, `Hidden initial text on ${path}`);
     if (path.endsWith('/contact')) {
-      assert.match(html, /<main\b[\s\S]*?mailto:Yusavitocompanies@gmail\.com[\s\S]*?<\/main>/);
+      assert.match(html, /<main\b[\s\S]*?mailto:halo@homepandawa\.com[\s\S]*?<\/main>/);
     }
     const directory = path === '/' || path === '/404' ? 'dist' : 'dist' + path;
     await mkdir(directory, { recursive: true });
